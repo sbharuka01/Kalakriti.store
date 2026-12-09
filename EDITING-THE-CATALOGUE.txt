@@ -1,0 +1,24 @@
+THE KALAKRITI CATALOGUE
+
+Open index.html after extracting this ZIP. Keep catalogue-data.js,
+assets and images next to index.html.
+
+To replace a photo
+1. Look up the product code and, if applicable, its size or colour
+   in images/Image-reference.csv.
+2. Open its folder under images/products. For example, the folder
+   for RDI-01 is images/products/RDI/RDI-01.
+3. Replace the JPG with your new JPG and keep exactly the same filename.
+   Reopen or refresh index.html. The image fits its frame at any aspect ratio.
+   If an image is listed for more than one option of the same code, the
+   replacement appears for all options that share that file.
+
+To edit product details
+Open catalogue-data.js in a plain-text editor and find the product code.
+Edit title for the product name and edit its options for description,
+size, colour or pack details. Keep the quotation marks, commas, and
+option id values. The id values keep existing product links working.
+The Image-reference.csv is a photo index for use in Excel.
+
+These edits apply to the extracted website files. The hosted catalogue
+and the single-file HTML need their own updated copy to reflect changes.

@@ -1,0 +1,584 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#29182b">
+  <meta name="description" content="The Kalakriti catalogue of handicraft materials, artificial flowers and event décor. Browse product photos, codes and pack sizes.">
+  <link rel="icon" href="images/brand/kalakriti-logo.jpg" type="image/jpeg">
+  <title>The Kalakriti | Handicraft Catalogue</title>
+  <style>@font-face{font-family:Kalakriti Serif;src:url("assets/fonts/noto-serif.woff") format("woff");font-display:swap}
+@font-face{font-family:Kalakriti Serif;src:url("assets/fonts/noto-italic.woff") format("woff");font-style:italic;font-display:swap}
+@font-face{font-family:Kalakriti Sans;src:url("assets/fonts/open-sans.woff") format("woff");font-display:swap}
+@font-face{font-family:Kalakriti Sans;src:url("assets/fonts/open-semibold.woff") format("woff");font-weight:600 800;font-display:swap}
+
+:root{
+  color-scheme:light;
+  --page:#fffaf7;
+  --surface:#fffcfa;
+  --ink:#291b2b;
+  --muted:#645662;
+  --plum:#321d32;
+  --accent:#852f52;
+  --line:#e8dce1;
+  --serif:"Kalakriti Serif",Georgia,serif;
+  --sans:"Kalakriti Sans",system-ui,sans-serif;
+}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--page);color:var(--ink);font:1rem/1.55 var(--sans)}
+body.modal-open{overflow:hidden}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer}
+a{color:inherit;text-decoration:none}
+img{display:block;max-width:100%}
+:focus-visible{outline:2px solid #a23a63;outline-offset:4px}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;border:0}
+.skip{position:fixed;top:12px;left:12px;z-index:5;padding:.75rem;background:var(--surface);transform:translateY(-150%)}
+.skip:focus{transform:none}
+.shell{width:min(100% - clamp(2.1rem,9vw,9rem),1320px);margin-inline:auto}
+h1,h2,h3,p,figure,dl,dd{margin:0}
+h1,h2,h3{font-family:var(--serif);font-weight:400}
+
+.site-header{position:relative;z-index:2;padding-top:.85rem}
+.announcement{width:max-content;max-width:calc(100% - 2rem);margin-inline:auto;padding:.38rem 1rem;border-radius:99px;background:#f4ab8e;color:var(--plum);text-align:center;font-size:clamp(.72rem,2vw,.84rem);font-weight:600;letter-spacing:.02em}
+.masthead{display:flex;align-items:center;justify-content:space-between;gap:.5rem 1.5rem;padding-block:.6rem .75rem;border-bottom:1px solid #fff3ec39;min-height:68px}
+.brand{display:inline-flex;align-items:center;gap:.68rem;white-space:nowrap}
+.brand img{object-fit:contain}
+.brand-name{font:400 clamp(1.16rem,2vw,1.55rem)/1.15 var(--serif);letter-spacing:-.052em}
+.site-header .brand img{background:#fff3ec;border:4px solid #fff3ec;border-radius:7px}
+.brand-wordmark{display:flex;flex-direction:column;gap:.15rem}
+.brand-tagline{color:#f5dcd5;font-size:.69rem;line-height:1.25;letter-spacing:.1em}
+.hero-nav{display:flex;align-items:center;gap:clamp(.3rem,1.65vw,1.3rem);font-size:.9rem;font-weight:600}
+.hero-nav a{display:flex;align-items:center;min-height:44px;padding-inline:.7rem;border-radius:5px}
+.hero-nav a:hover{background:#fff6ef25;color:#ffe2ca}
+
+.hero{position:relative;isolation:isolate;background:#29182b;color:#fff6ef;overflow:hidden}
+.hero-art,.hero-art img{position:absolute;inset:0;width:100%;height:100%}
+.hero-art img{object-fit:cover;object-position:center 54%;transform-origin:68% 52%}
+.hero::after{position:absolute;inset:0;z-index:0;content:"";background:linear-gradient(180deg,#27172be0,transparent 36%),linear-gradient(90deg,#27172bf5 1%,#27172bc9 31%,#27172b69 48%,transparent 66%);pointer-events:none}
+.hero-layout{position:relative;z-index:1;min-height:clamp(390px,35vw,525px);display:flex;align-items:center;padding-block:1.8rem 3.4rem}
+.hero-copy{width:min(100%,40rem)}
+.eyebrow{color:var(--accent);font-size:.77rem;line-height:1.35;font-weight:700;letter-spacing:.13em;text-transform:uppercase}
+.hero .eyebrow{color:#ffc3ae}
+h1{font-size:clamp(3.6rem,6.85vw,7rem);line-height:.99;letter-spacing:-.079em;margin:.75rem 0 1.35rem}
+h1 em{display:block;color:#ffd0b9;font-weight:400}
+.hero-description{display:flex;flex-wrap:wrap;gap:.4rem 1.2rem;margin:0 0 1.65rem;color:#fae9e7;font-size:clamp(.85rem,1.29vw,1.03rem)}
+.hero-description span{white-space:nowrap}
+.button{display:inline-flex;justify-content:center;align-items:center;min-height:46px;padding:.65rem 1.15rem;border:1px solid transparent;border-radius:99px;font-size:.9rem;font-weight:700}
+.button-primary{background:#ffd3bb;color:#321e32}
+.button-primary:hover{background:#ffe4d3}
+.hero :focus-visible,.site-footer :focus-visible{outline-color:#ffd3bb}
+.button-outline{background:var(--surface);border-color:#cdb7c3}
+.button-outline:hover{border-color:var(--accent);color:var(--accent);background:#fff1f0}
+
+.collections{padding-block:clamp(2rem,4vw,3.6rem);scroll-margin-top:1rem}
+.section-heading{display:flex;align-items:baseline;justify-content:space-between;flex-wrap:wrap;gap:.4rem 1.4rem;margin-bottom:1.05rem}
+.section-heading h2,.section-heading h3{font-size:clamp(1.85rem,3vw,3.05rem);line-height:1.14;letter-spacing:-.062em}
+.section-heading p{font-size:.88rem;color:var(--muted)}
+.collection-heading{justify-content:center;text-align:center}
+.collection-heading h2{font-family:var(--sans);font-size:clamp(1.75rem,3vw,2.6rem);font-weight:600;letter-spacing:-.035em}
+.collection-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:.72rem}
+.collection-tile{--tile:#f6e5df;display:flex;align-items:center;justify-content:space-between;gap:.42rem;isolation:isolate;overflow:hidden;padding:.82rem .8rem;min-height:100px;min-width:0;border:1px solid transparent;border-radius:12px;background:var(--tile);text-align:left}
+.collection-tile:hover,.collection-tile[aria-pressed="true"]{border-color:#9e536e}
+.collection-tile[data-collection="hangings"]{--tile:#f4e6eb}
+.collection-tile[data-collection="accents"]{--tile:#f7eacb}
+.collection-tile[data-collection="vessels"]{--tile:#e8ebe0}
+.collection-tile[data-collection="supplies"]{--tile:#eee7f3}
+.collection-tile span{font-weight:700;font-size:.92rem;line-height:1.22;overflow-wrap:anywhere}
+.collection-photo{width:clamp(40px,5.6vw,77px);aspect-ratio:1;padding:.19rem;border:1px solid #ffffffd9;border-radius:9px;background:#fffcfaab;flex:none}
+
+.collection-products{border-top:1px solid var(--line);margin-top:clamp(1.3rem,3vw,2.5rem);padding-top:clamp(1.25rem,2.4vw,2rem);scroll-margin-top:1rem}
+.product-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(.65rem,1.5vw,1.2rem)}
+.product-grid:empty{display:none}
+.product-card{min-width:0}
+.product-open{width:100%;height:100%;display:flex;flex-direction:column;padding:.38rem;overflow:hidden;text-align:left;background:var(--surface);border:1px solid var(--line);border-radius:15px}
+.product-open:is(:hover,:focus-visible){border-color:#bb8fa4;box-shadow:0 8px 22px #3d21341c}
+.product-photo{width:100%;aspect-ratio:1;padding:clamp(.3rem,1vw,.85rem);background:#f3ede7;border-radius:10px}
+.collection-photo,.product-photo,.detail-photo,.gallery button{display:grid;grid-template:minmax(0,1fr)/minmax(0,1fr);place-items:center;overflow:hidden}
+.collection-photo img,.product-photo img,.detail-photo img,.gallery img{width:100%;height:100%;object-fit:contain}
+.product-content{padding:clamp(.67rem,1.15vw,1rem);display:flex;flex:1;flex-direction:column;width:100%}
+.product-code{align-self:flex-start;padding:.15rem .42rem;border-radius:4px;background:#f3e5ec;color:#753350;font-size:.74rem;letter-spacing:.04em;font-weight:700}
+.product-title{font:400 clamp(1.03rem,1.42vw,1.3rem)/1.24 var(--serif);letter-spacing:-.026em;margin:.43rem 0 .32rem;overflow-wrap:anywhere}
+.product-meta{color:var(--muted);font-size:.79rem;line-height:1.43;margin:0 0 .75rem}
+.product-bottom{display:block;padding-top:.58rem;margin-top:auto;border-top:1px solid var(--line)}
+.product-view{font-size:.73rem;font-weight:700;color:var(--accent)}
+.product-open:is(:hover,:focus-visible) .product-view{text-decoration:underline;text-underline-offset:.17em}
+.pagination{text-align:center;margin:2rem 0 0}
+.pagination p{font-size:.875rem;color:var(--muted);margin-bottom:.75rem}
+
+.site-footer{background:var(--plum);color:#ffeced}
+.footer-content{padding-block:clamp(2rem,5vw,4rem);text-align:left}
+.footer-content .brand img{background:#fff3ec;border:3px solid #fff3ec;border-radius:5px}
+.footer-content .brand span{font-size:1.15rem}
+.footer-details{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.85fr);align-items:start;gap:1.5rem clamp(1.5rem,6vw,6rem);margin-top:1rem;padding-top:1.15rem;border-top:1px solid #fff3ec3b}
+.footer-statement,.footer-contact h2{font:400 clamp(1.25rem,2.15vw,1.75rem)/1.28 var(--serif)}
+.footer-statement{max-width:29ch;color:#fff5ef;letter-spacing:.025em;text-wrap:balance}
+.footer-contact{font-size:.95rem}
+.footer-contact h2{margin-bottom:.65rem}
+.footer-contact address{font-style:normal;margin-top:.3rem}
+.footer-phone{white-space:nowrap}
+.footer-phone:hover{color:#ffd3bb}
+.footer-whatsapp{width:min(100%,17rem);min-height:56px;justify-content:space-between;gap:.65rem;margin-top:1.05rem;padding:.8rem 1.15rem;background:#d5edda;color:#174630;text-align:left;font-size:1rem}
+.footer-whatsapp-arrow{flex:none;font-size:1.35rem;line-height:1}
+.footer-whatsapp:hover{background:#e5f6e9}
+
+dialog{max-width:min(62rem,calc(100vw - 2rem));width:100%;max-height:min(88vh,54rem);max-height:min(88dvh,54rem);padding:0;border:1px solid var(--line);border-radius:14px;background:var(--surface);color:var(--ink);box-shadow:0 14px 65px #100e0c52;overscroll-behavior:contain}
+dialog::backdrop{background:#211521a6}
+.detail-shell{position:relative;display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr)}
+.close{position:absolute;z-index:1;right:12px;top:12px;border:1px solid var(--line);border-radius:50%;background:var(--surface);min-width:44px;height:44px;padding:0;font-size:1.7rem;line-height:1}
+.close:hover{color:var(--accent);border-color:var(--accent)}
+.detail-media{padding:1.25rem;background:#eee5dd;min-width:0}
+.detail-photo{width:100%;height:clamp(16rem,59vh,33rem);padding:.55rem;border:1px solid #e7dbd0;border-radius:10px;background:#faf6f1}
+.gallery{display:flex;flex-wrap:wrap;gap:.5rem;justify-content:center;margin-top:1rem}
+.gallery button{width:58px;height:58px;padding:3px;background:var(--surface);border:1px solid var(--line);border-radius:5px}
+.gallery button[aria-pressed="true"]{border:2px solid var(--accent)}
+.detail-info{padding:2.5rem 2rem 1.5rem;min-width:0}
+.detail-info h2{font-size:clamp(1.8rem,3.3vw,2.6rem);line-height:1.16;letter-spacing:-.045em;margin:.65rem 0 .8rem}
+.specs div{display:grid;grid-template-columns:minmax(5rem,32%) 1fr;gap:.5rem;border-top:1px solid var(--line);padding:.58rem 0;font-size:.88rem}
+.specs dt{color:var(--muted)}
+.specs dd{font-weight:600}
+#variant-group{position:relative;margin:.85rem 0}
+.variant-label{display:block;font-size:.85rem;font-weight:700;margin-bottom:.45rem}
+#variant-select{appearance:none;width:100%;min-height:44px;padding:.5rem 2rem .5rem .8rem;background:var(--surface);border:1px solid #cba8ba;border-radius:7px;font-size:.88rem;font-weight:600;cursor:pointer}
+#variant-group::after{position:absolute;right:.85rem;bottom:1.2rem;width:.42rem;height:.42rem;content:"";border:solid var(--ink);border-width:0 1.5px 1.5px 0;transform:rotate(45deg);pointer-events:none}
+.source-description{margin:.8rem 0;font-size:.83rem;color:var(--muted)}
+.copy-button{margin-top:.15rem}
+.copy-status{font-size:.78rem;color:var(--muted);min-height:1.25rem;margin-top:.25rem}
+
+@keyframes hero-arrive{
+  from{opacity:0;transform:translateY(.65rem)}
+  to{opacity:1;transform:none}
+}
+@media(prefers-reduced-motion:no-preference){
+  .hero-copy{animation:hero-arrive .6s ease-out both}
+  .hero-art img{transition:transform .85s cubic-bezier(.22,1,.36,1)}
+  .hero h1 em{transition:transform .4s ease,color .28s ease}
+  .hero .button{transition:transform .22s ease,background .22s ease,box-shadow .22s ease}
+  .collection-tile,.product-open{transition:transform .22s ease,border-color .22s ease,box-shadow .22s ease}
+  .hero .button:focus-visible,.collection-tile:focus-visible,.product-open:focus-visible{transform:translateY(-3px)}
+  .hero .button:active,.collection-tile:active,.product-open:active{transform:scale(.99)}
+}
+@media(hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference){
+  .hero:hover .hero-art img{transform:scale(1.045)}
+  .hero:hover h1 em{transform:translateX(.09em);color:#ffe2ca}
+  .hero .button:hover{transform:translateY(-3px);box-shadow:0 7px 18px #1e0f2180}
+  .collection-tile:hover{transform:translateY(-3px);box-shadow:0 7px 18px #3d213417}
+  .product-open:hover{transform:translateY(-4px)}
+}
+@media(max-width:1050px){
+  .collection-tile{min-height:82px;padding:.6rem}
+  .collection-photo{width:clamp(37px,5.4vw,68px)}
+  .product-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+@media(max-width:720px){
+  .shell{width:calc(100% - 2rem)}
+  .masthead{min-height:65px}
+  .brand img{width:29px;height:29px}
+  .hero-layout{min-height:390px;align-items:flex-start;padding-block:1.5rem 12rem}
+  .hero-art{top:auto;height:55%}
+  .hero-art img{object-position:center 46%}
+  .hero::after{background:linear-gradient(180deg,#29182b 42%,#29182b36 67%,transparent 84%)}
+  .hero-copy{text-align:center;margin-inline:auto}
+  h1{font-size:clamp(2.7rem,10.9vw,5rem);margin:.6rem 0 .7rem}
+  .hero-description{justify-content:center;margin:0 auto 1rem;font-size:.83rem}
+  .hero .eyebrow{font-size:.7rem}
+  .hero .button{min-height:43px}
+  .collection-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:.5rem}
+  .collection-tile{min-height:72px}
+  .collection-tile span{font-size:.79rem}
+  .collection-photo{width:42px}
+  .product-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .product-photo{aspect-ratio:.94}
+  .footer-details{grid-template-columns:1fr}
+  .detail-shell{grid-template-columns:1fr}
+  .detail-media{padding:1rem 1rem .85rem}
+  .detail-photo{height:clamp(13rem,47vh,25rem);height:clamp(13rem,47dvh,25rem)}
+  .detail-info{padding:1.3rem 1.15rem .85rem}
+  .detail-info h2{margin:.45rem 0 .55rem}
+}
+@media(max-width:510px){
+  .masthead{flex-wrap:wrap;gap:.35rem}
+  .hero-nav{width:100%;gap:.6rem}
+  .hero-nav a{padding-inline:.45rem}
+  .collection-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .footer-whatsapp{width:100%}
+}
+@media(max-width:350px){
+  .shell{width:calc(100% - 1.3rem)}
+  .brand{gap:.38rem}
+  .product-view{font-size:.67rem}
+}
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{scroll-behavior:auto!important;transition:none!important}
+}
+</style>
+</head>
+<body>
+  <a class="skip" href="#collections">Skip to collections</a>
+  <main id="top">
+    <section class="hero" aria-labelledby="page-title">
+      <picture class="hero-art">
+        <source media="(max-width: 720px)" srcset="images/brand/kalakriti-floral-hero-mobile.jpg">
+        <img src="images/brand/kalakriti-floral-hero-desktop.jpg" width="1536" height="1024" alt="" fetchpriority="high">
+      </picture>
+      <header class="site-header">
+        <p class="announcement">✦ Wholesale &amp; Retail · Crafting Dreams, Together ♡</p>
+        <div class="shell masthead">
+          <a class="brand" href="#top">
+            <img src="images/brand/kalakriti-logo.jpg" alt="" width="40" height="40">
+            <span class="brand-wordmark">
+              <span class="brand-name">The Kalakriti</span>
+              <span class="brand-tagline">FLORAL · DECOR · SUPPLIES</span>
+            </span>
+          </a>
+          <nav class="hero-nav" aria-label="Main navigation">
+            <a href="#top">Home</a>
+            <a href="#collections">Collection</a>
+            <a href="#contact">Contact</a>
+          </nav>
+        </div>
+      </header>
+      <div class="shell hero-layout">
+        <div class="hero-copy">
+          <p class="eyebrow">The Kalakriti catalogue</p>
+          <h1 id="page-title">Dress the <em>occasion.</em></h1>
+          <p class="hero-description"><span>◇ Curated materials</span> <span>♡ Bulk enquiries welcome</span></p>
+          <a class="button button-primary" href="#collections">Browse collections</a>
+        </div>
+      </div>
+    </section>
+    <section class="shell collections" id="collections" aria-labelledby="collections-title">
+      <div class="section-heading collection-heading"><h2 id="collections-title">Shop By Collection</h2></div>
+      <div class="collection-grid" id="collection-grid"></div>
+      <div class="collection-products" id="collection-products">
+        <div class="section-heading">
+          <h3 id="collection-title" tabindex="-1" hidden></h3>
+          <p id="result-count" role="status"></p>
+        </div>
+        <div class="product-grid" id="product-grid"></div>
+        <div class="pagination" id="pagination" hidden>
+          <p id="page-count"></p>
+          <button type="button" class="button button-outline" id="load-more">Show more products</button>
+        </div>
+      </div>
+      <noscript><p>Enable JavaScript in your browser to browse the catalogue and open product details.</p></noscript>
+    </section>
+  </main>
+  <footer class="site-footer" id="contact">
+    <div class="shell footer-content">
+      <div class="footer-brand">
+        <a class="brand" href="#top"><img src="images/brand/kalakriti-logo.jpg" alt="" width="31" height="31"><span class="brand-name">The Kalakriti</span></a>
+      </div>
+      <div class="footer-details">
+        <p class="footer-statement">HANDICRAFT MATERIALS FOR MAKERS, DECORATORS AND EVENTS.</p>
+        <div class="footer-contact">
+          <h2>Delivery &amp; orders</h2>
+          <p><strong>Contact Now:</strong> <a class="footer-phone" href="tel:+918888888888">+91 88888 88888</a></p>
+          <address><strong>Address:</strong> Sambajinagar, 431103</address>
+          <a class="button footer-whatsapp" href="https://wa.me/918888888888" target="_blank" rel="noopener noreferrer">
+            <span>WhatsApp contact now</span><span class="footer-whatsapp-arrow" aria-hidden="true">→</span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <dialog id="detail" aria-labelledby="detail-title">
+    <div class="detail-shell">
+      <button id="detail-close" class="close" type="button" aria-label="Close product details" autofocus>×</button>
+      <div class="detail-media">
+        <div class="detail-photo"><img id="detail-image" alt=""></div>
+        <div id="gallery" class="gallery" role="group" aria-label="Product photos" hidden></div>
+      </div>
+      <div class="detail-info">
+        <p class="eyebrow" id="detail-category"></p>
+        <h2 id="detail-title"></h2>
+        <dl class="specs" id="detail-specs"></dl>
+        <div id="variant-group" hidden>
+          <label class="variant-label" for="variant-select">Choose an option</label>
+          <select id="variant-select"></select>
+        </div>
+        <p id="source-description" class="source-description"></p>
+        <button class="button button-outline copy-button" id="copy-code" type="button">Copy product code</button>
+        <p id="copy-status" class="copy-status" role="status" aria-live="polite"></p>
+      </div>
+    </div>
+  </dialog>
+
+  <template id="product-card">
+    <article class="product-card">
+      <button class="product-open" type="button">
+        <span class="product-photo"><img alt="" loading="lazy" decoding="async"></span>
+        <span class="product-content">
+          <span class="product-code"></span>
+          <span class="product-title"></span>
+          <span class="product-meta"></span>
+          <span class="product-bottom">
+            <span class="product-view" aria-hidden="true">Details</span>
+          </span>
+        </span>
+      </button>
+    </article>
+  </template>
+  <script src="catalogue-data.js"></script>
+  <script>'use strict';
+
+const get = id => document.getElementById(id);
+const { productsByCode, categories, collectionCovers } = globalThis.kalakritiCatalogue;
+const collectionGrid = get('collection-grid');
+const collectionProducts = get('collection-products');
+const collectionTitle = get('collection-title');
+const grid = get('product-grid');
+const detail = get('detail');
+const template = get('product-card');
+const variantSelect = get('variant-select');
+const pageSize = 16;
+const optionsByCode = new Map(Object.entries(productsByCode).map(([code, { options, ...details }]) => [
+  code, options.map(option => ({ ...details, ...option, code })),
+]));
+const productById = new Map([...optionsByCode.values()].flat().map(product => [product.id, product]));
+const byCode = new Intl.Collator('en', { numeric: true });
+const catalogueProducts = Array.from(optionsByCode.values(), ([first]) => first)
+  .sort((a, b) => byCode.compare(a.code, b.code));
+let activeCollection = '';
+let collectionItems = [];
+let shown = 0;
+let activeProduct;
+let activeCard;
+
+
+function node(tag, content, className) {
+  const element = document.createElement(tag);
+  if (content) element.textContent = content;
+  if (className) element.className = className;
+  return element;
+}
+
+for (const [key, label] of Object.entries(categories)) {
+  const tile = node('button', '', 'collection-tile');
+  tile.type = 'button';
+  tile.dataset.collection = key;
+  tile.setAttribute('aria-controls', collectionProducts.id);
+  tile.setAttribute('aria-pressed', 'false');
+  const cover = optionsByCode.get(collectionCovers[key])?.[0]
+    ?? catalogueProducts.find(product => product.category === key);
+  tile.append(node('span', label));
+  if (cover) {
+    const frame = node('span', '', 'collection-photo');
+    const photo = node('img');
+    photo.alt = '';
+    photo.loading = 'lazy';
+    photo.src = cover.photos[0];
+    frame.append(photo);
+    tile.append(frame);
+  }
+  collectionGrid.append(tile);
+}
+
+function productCard(product, displayIndex) {
+  const card = template.content.cloneNode(true);
+  const button = card.querySelector('.product-open');
+  const image = card.querySelector('img');
+  const options = optionsByCode.get(product.code);
+  const details = (options.length > 1
+    ? [options.every(option => option.pack === product.pack) ? product.pack : '', options.length + ' options']
+    : [product.pack, product.variant, product.colours]).filter(Boolean);
+  button.dataset.product = product.id;
+  button.setAttribute('aria-label', [product.title, product.code, ...details].join(', '));
+  button.setAttribute('aria-haspopup', 'dialog');
+  if (displayIndex < 4) image.loading = 'eager';
+  image.src = product.photos[0];
+  card.querySelector('.product-code').textContent = product.code;
+  card.querySelector('.product-title').textContent = product.title;
+  card.querySelector('.product-meta').textContent = details.join(' · ');
+  return card;
+}
+
+function showPage(shouldFocus = false) {
+  const end = activeCollection ? shown + pageSize : collectionItems.length;
+  const next = collectionItems.slice(shown, end);
+  const fragment = document.createDocumentFragment();
+  next.forEach((product, index) => fragment.append(productCard(product, shown + index)));
+  grid.append(fragment);
+  if (shouldFocus) grid.children[shown]?.querySelector('button').focus();
+  shown += next.length;
+  get('pagination').hidden = shown >= collectionItems.length;
+  get('page-count').textContent = 'Showing ' + shown + ' of ' + collectionItems.length + ' products';
+}
+
+function showCollection(key = '') {
+  activeCollection = key;
+  for (const tile of collectionGrid.children) {
+    tile.setAttribute('aria-pressed', String(tile.dataset.collection === key));
+  }
+  collectionItems = catalogueProducts.filter(product => !key || product.category === key);
+  shown = 0;
+  grid.replaceChildren();
+  collectionTitle.hidden = !key;
+  collectionTitle.textContent = categories[key] ?? '';
+  get('result-count').textContent = collectionItems.length + (collectionItems.length === 1 ? ' product' : ' products');
+  showPage();
+}
+
+function renderGallery(product) {
+  const gallery = get('gallery');
+  gallery.replaceChildren();
+  gallery.hidden = product.photos.length < 2;
+  function selectPhoto(position) {
+    const image = get('detail-image');
+    image.alt = product.title + ' (' + product.code + ')';
+    image.src = product.photos[position];
+    for (const [index, button] of [...gallery.children].entries()) {
+      button.setAttribute('aria-pressed', String(index === position));
+    }
+  }
+  if (!gallery.hidden) {
+    product.photos.forEach((source, index) => {
+      const button = node('button');
+      button.type = 'button';
+      button.setAttribute('aria-label', 'Photo ' + (index + 1));
+      const image = node('img');
+      image.alt = '';
+      image.src = source;
+      button.append(image);
+      button.addEventListener('click', () => selectPhoto(index));
+      gallery.append(button);
+    });
+  }
+  selectPhoto(0);
+}
+
+function renderVariants(product) {
+  const options = optionsByCode.get(product.code);
+  get('variant-group').hidden = options.length < 2;
+  variantSelect.replaceChildren(...options.map((option, index) => {
+    const label = [option.variant, option.colours].filter(Boolean).join(' · ') || 'Option ' + (index + 1);
+    return new Option(label, option.id);
+  }));
+  variantSelect.value = product.id;
+}
+
+function showDetail(product) {
+  activeProduct = product;
+  get('detail-category').textContent = categories[product.category];
+  get('detail-title').textContent = product.title;
+  get('copy-status').textContent = '';
+  get('source-description').textContent = 'Catalogue description · ' + product.description;
+  const specs = get('detail-specs');
+  specs.replaceChildren();
+  const rows = [
+    ['Product code', product.code],
+    ['Series', product.series],
+    ['Selling unit', product.pack],
+    ['Size / option', product.variant],
+    ['Colour', product.colours],
+  ];
+  for (const [label, value] of rows) {
+    if (!value) continue;
+    const item = node('div');
+    item.append(node('dt', label), node('dd', value));
+    specs.append(item);
+  }
+  renderGallery(product);
+  renderVariants(product);
+  if (!detail.open) {
+    detail.showModal();
+    document.body.classList.add('modal-open');
+  }
+}
+
+function readProductHash() {
+  const id = location.hash.match(/^#product=([a-z0-9-]+)$/)?.[1];
+  return productById.get(id);
+}
+
+function syncDetail() {
+  const product = readProductHash();
+  if (product) showDetail(product);
+  else if (detail.open) detail.close();
+}
+
+function openFromCard(button) {
+  activeCard = button;
+  history.pushState({ fromCatalogue: true }, '', '#product=' + button.dataset.product);
+  syncDetail();
+}
+
+function closeDetail() {
+  if (history.state?.fromCatalogue) history.back();
+  else history.replaceState(null, '', '#collections');
+  detail.close();
+}
+
+async function copyCode() {
+  const value = activeProduct.code;
+  try {
+    if (!navigator.clipboard) throw new Error('Clipboard unavailable');
+    await navigator.clipboard.writeText(value);
+  } catch {
+    const field = node('textarea');
+    field.value = value;
+    field.className = 'sr-only';
+    detail.append(field);
+    field.select();
+    let copied = false;
+    try {
+      copied = document.execCommand('copy');
+    } catch {
+      copied = false;
+    } finally {
+      field.remove();
+      get('copy-code').focus();
+    }
+    if (!copied) {
+      get('copy-status').textContent = 'Product code: ' + value;
+      return;
+    }
+  }
+  get('copy-status').textContent = 'Copied ' + value;
+}
+
+collectionGrid.addEventListener('click', event => {
+  const tile = event.target.closest('[data-collection]');
+  if (!tile) return;
+  const key = tile.dataset.collection;
+  showCollection(activeCollection === key ? '' : key);
+  if (activeCollection) {
+    collectionProducts.scrollIntoView();
+    collectionTitle.focus({preventScroll:true});
+  }
+});
+grid.addEventListener('click', event => {
+  const button = event.target.closest('[data-product]');
+  if (button) openFromCard(button);
+});
+get('load-more').addEventListener('click', () => showPage(true));
+variantSelect.addEventListener('change', () => {
+  const option = productById.get(variantSelect.value);
+  if (!option || option.id === activeProduct.id) return;
+  history.replaceState(history.state, '', '#product=' + option.id);
+  showDetail(option);
+});
+get('detail-close').addEventListener('click', closeDetail);
+get('copy-code').addEventListener('click', copyCode);
+detail.addEventListener('cancel', event => {
+  event.preventDefault();
+  closeDetail();
+});
+detail.addEventListener('click', event => {
+  if (event.target === detail) closeDetail();
+});
+detail.addEventListener('close', () => {
+  document.body.classList.remove('modal-open');
+  activeCard?.focus({preventScroll:true});
+  activeCard = undefined;
+});
+window.addEventListener('hashchange', syncDetail);
+showCollection();
+syncDetail();
+</script>
+</body>
+</html>
