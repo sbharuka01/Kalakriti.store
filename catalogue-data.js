@@ -1,10 +1,10 @@
 globalThis.kalakritiCatalogue = {
   "categories": {
-    "flowers": "Flowers & foliage",
-    "hangings": "Hangings & garlands",
-    "accents": "Torans & accents",
-    "vessels": "Pots & umbrellas",
-    "supplies": "Craft supplies"
+    "flowers": "Flowers & Foliage",
+    "hangings": "Hangings & Garlands",
+    "accents": "Torans & Accents",
+    "vessels": "Pots & Umbrellas",
+    "supplies": "Craft Supplies"
   },
   "collectionCovers": {
     "flowers": "RDI-30",
@@ -4316,7 +4316,6 @@ globalThis.kalakritiCatalogue = {
           "variant": "",
           "colours": "",
           "photos": [
-            "images/products/RDI/RDI-32/RDI-31_RDI-32-shared-photo-view-01.jpg",
             "images/products/RDI/RDI-32/RDI-32-gladiolus-view-02.jpg"
           ]
         }
