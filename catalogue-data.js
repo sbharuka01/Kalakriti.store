@@ -5312,7 +5312,7 @@ globalThis.kalakritiCatalogue = {
       ]
     },
     "RDI-204": {
-      "title": "Erpcs",
+      "title": "Wooden Leaf Fence (Kenchi)",
       "category": "accents",
       "series": "RDI",
       "options": [
